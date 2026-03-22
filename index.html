@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS | Fundamentos de la Informática — Grado 6°</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark:   #0a2a6e;
+    --blue-mid:    #1a4db8;
+    --blue-light:  #4a80e8;
+    --blue-pale:   #dce8fb;
+    --blue-ultra:  #f0f5ff;
+    --accent:      #e8a020;
+    --accent-soft: #fff4dd;
+    --white:       #ffffff;
+    --gray-100:    #f5f7fa;
+    --gray-200:    #e9edf5;
+    --gray-400:    #8a94a8;
+    --gray-700:    #3a4258;
+    --text:        #1e2535;
+    --shadow:      0 2px 16px rgba(10,42,110,0.10);
+    --shadow-lg:   0 8px 40px rgba(10,42,110,0.14);
+    --radius:      10px;
+    --border:      1px solid #c5d5f0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── TOP BAR ─────────────────────────────── */
+  .topbar {
+    background: var(--blue-dark);
+    color: #b8caee;
+    font-size: 12px;
+    padding: 6px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: .3px;
+  }
+  .topbar strong { color: #fff; }
+
+  /* ─── HEADER ──────────────────────────────── */
+  header {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+    color: #fff;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 80px;
+    border-bottom: 3px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute; right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+    pointer-events: none;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    border: 1.5px solid rgba(255,255,255,.3);
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    line-height: 1.2;
+  }
+  .header-text p {
+    font-size: 13px;
+    opacity: .75;
+    margin-top: 2px;
+    font-weight: 300;
+  }
+  .header-meta {
+    margin-left: auto;
+    text-align: right;
+    font-size: 12px;
+    opacity: .7;
+    line-height: 1.7;
+  }
+
+  /* ─── NAV TABS ────────────────────────────── */
+  nav.tabs {
+    background: var(--white);
+    border-bottom: 2px solid var(--blue-pale);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(10,42,110,.06);
+  }
+  nav.tabs button {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 14px 18px 11px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--gray-400);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: -2px;
+  }
+  nav.tabs button:hover { color: var(--blue-mid); }
+  nav.tabs button.active {
+    color: var(--blue-mid);
+    border-bottom-color: var(--blue-mid);
+  }
+  nav.tabs button .tab-icon { font-size: 15px; }
+
+  /* ─── LAYOUT ─────────────────────────────── */
+  .main-wrap {
+    display: flex;
+    flex: 1;
+    gap: 0;
+  }
+  aside.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--gray-100);
+    border-right: var(--border);
+    padding: 24px 0;
+    min-height: calc(100vh - 160px);
+  }
+  .sidebar-section { margin-bottom: 8px; }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    padding: 0 20px;
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 20px;
+    font-size: 13.5px;
+    cursor: pointer;
+    color: var(--gray-700);
+    border-left: 3px solid transparent;
+    transition: all .18s;
+  }
+  .sidebar-item:hover { background: var(--blue-pale); color: var(--blue-mid); }
+  .sidebar-item.active {
+    background: var(--blue-pale);
+    color: var(--blue-dark);
+    border-left-color: var(--blue-mid);
+    font-weight: 600;
+  }
+  .sidebar-item .sicon { font-size: 16px; width: 20px; text-align: center; }
+  .sidebar-badge {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--blue-mid);
+    color: #fff;
+    border-radius: 20px;
+    padding: 1px 7px;
+    font-weight: 700;
+  }
+
+  main {
+    flex: 1;
+    padding: 32px 36px;
+    max-width: 1000px;
+  }
+
+  /* ─── PAGE / SECTION ─────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── SECTION HEADER ─────────────────────── */
+  .section-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+  }
+  .section-icon {
+    width: 52px; height: 52px;
+    background: var(--blue-mid);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .section-icon.orange { background: var(--accent); }
+  .section-icon.green  { background: #2e8b57; }
+  .section-icon.purple { background: #5b4b9a; }
+  .section-title h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 21px;
+    color: var(--blue-dark);
+    margin-bottom: 4px;
+  }
+  .section-title p { font-size: 13.5px; color: var(--gray-400); }
+
+  /* ─── CARDS ──────────────────────────────── */
+  .card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.65;
+  }
+  .card ul { padding-left: 18px; margin-top: 6px; }
+  .card ul li { margin-bottom: 4px; }
+
+  /* ─── RESOURCE LINK ─────────────────────── */
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .res-link {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 12px 14px;
+    border: var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--white);
+    transition: all .18s;
+    cursor: pointer;
+  }
+  .res-link:hover {
+    background: var(--blue-pale);
+    border-color: var(--blue-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+  .res-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .res-icon.vid  { background: #fde8e8; }
+  .res-icon.pdf  { background: #fde8e8; }
+  .res-icon.web  { background: #e8f4fd; }
+  .res-icon.act  { background: #e8fded; }
+  .res-text strong { font-size: 13px; font-weight: 700; color: var(--blue-dark); display: block; margin-bottom: 2px; }
+  .res-text span   { font-size: 11.5px; color: var(--gray-400); }
+
+  /* ─── PROGRESS BAR ───────────────────────── */
+  .progress-wrap { margin-bottom: 22px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--gray-400); margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 8px; background: var(--gray-200); border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+    transition: width .5s ease;
+  }
+
+  /* ─── TOPIC CARD ─────────────────────────── */
+  .topic-card {
+    border: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .topic-header {
+    background: linear-gradient(90deg, var(--blue-dark), var(--blue-mid));
+    color: #fff;
+    padding: 14px 22px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+  }
+  .topic-header:hover { background: linear-gradient(90deg, var(--blue-mid), var(--blue-light)); }
+  .topic-num {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .topic-title { font-size: 15px; font-weight: 700; flex: 1; }
+  .topic-arrow { font-size: 18px; transition: transform .25s; }
+  .topic-body {
+    padding: 20px 22px;
+    background: var(--white);
+  }
+
+  /* ─── OBJECTIVE / GOAL TAG ───────────────── */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-right: 5px;
+    margin-bottom: 5px;
+  }
+  .tag.blue   { background: var(--blue-pale);  color: var(--blue-dark); }
+  .tag.orange { background: var(--accent-soft); color: #8a5200; }
+  .tag.green  { background: #e8f8ef; color: #1a6b3c; }
+  .tag.purple { background: #ede8fb; color: #4a2e9a; }
+
+  /* ─── QUIZ ───────────────────────────────── */
+  .quiz-q {
+    background: var(--blue-ultra);
+    border: var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-q p { font-size: 14px; font-weight: 600; color: var(--blue-dark); margin-bottom: 10px; }
+  .quiz-opt {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 12px;
+    border: 1px solid var(--blue-pale);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all .15s;
+  }
+  .quiz-opt:hover { background: var(--blue-pale); border-color: var(--blue-light); }
+  .quiz-opt.correct-ans { background: #d4f5e1; border-color: #2e8b57; color: #1a6b3c; font-weight: 600; }
+  .quiz-opt.wrong-ans   { background: #fde8e8; border-color: #c0392b; color: #c0392b; }
+  .quiz-opt input[type=radio] { accent-color: var(--blue-mid); }
+  .btn-quiz {
+    background: var(--blue-mid);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background .2s;
+  }
+  .btn-quiz:hover { background: var(--blue-dark); }
+  #quiz-result {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    display: none;
+  }
+  #quiz-result.good { background: #d4f5e1; color: #1a6b3c; border: 1px solid #2e8b57; }
+  #quiz-result.bad  { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+
+  /* ─── RUBRIC TABLE ───────────────────────── */
+  .rubric-table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px;
+  }
+  .rubric-table th {
+    background: var(--blue-dark);
+    color: #fff;
+    padding: 10px 10px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  .rubric-table td {
+    padding: 9px 10px;
+    border: 1px solid var(--blue-pale);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--gray-700);
+  }
+  .rubric-table tr:nth-child(even) td { background: var(--blue-ultra); }
+  .rubric-table tr:hover td { background: var(--blue-pale); }
+  .score-badge {
+    display: inline-block;
+    background: var(--blue-mid);
+    color: #fff;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .score-badge.gold   { background: var(--accent); }
+  .score-badge.green  { background: #2e8b57; }
+  .score-badge.red    { background: #c0392b; }
+
+  /* ─── ACTIVITY STEPS ─────────────────────── */
+  .steps { counter-reset: steps; }
+  .step {
+    display: flex; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--gray-200);
+    counter-increment: steps;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--blue-mid);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step p { font-size: 13.5px; color: var(--gray-700); line-height: 1.55; }
+  .step p strong { color: var(--blue-dark); }
+
+  /* ─── SCHEDULE TABLE ─────────────────────── */
+  .sched-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .sched-table th {
+    background: var(--blue-dark); color: #fff;
+    padding: 10px 12px; text-align: left;
+  }
+  .sched-table td {
+    padding: 9px 12px; border: 1px solid var(--blue-pale); color: var(--gray-700);
+  }
+  .sched-table tr:nth-child(even) td { background: var(--blue-ultra); }
+
+  /* ─── PILL STATUS ────────────────────────── */
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700;
+    padding: 3px 10px; border-radius: 99px;
+  }
+  .pill.done    { background: #d4f5e1; color: #1a6b3c; }
+  .pill.active  { background: var(--accent-soft); color: #8a5200; }
+  .pill.pending { background: var(--gray-200); color: var(--gray-400); }
+
+  /* ─── FOOTER ─────────────────────────────── */
+  footer {
+    background: var(--blue-dark);
+    color: rgba(255,255,255,.55);
+    font-size: 11.5px;
+    padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: auto;
+  }
+  footer strong { color: rgba(255,255,255,.85); }
+
+  /* ─── DIVIDER ────────────────────────────── */
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--blue-pale);
+    margin: 20px 0;
+  }
+
+  /* ─── INFO BOX ───────────────────────────── */
+  .info-box {
+    background: var(--blue-ultra);
+    border-left: 4px solid var(--blue-mid);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--blue-dark);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  /* ─── ALERT ───────────────────────────────── */
+  .alert {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #6b3e00;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  /* ─── GRID 3 ─────────────────────────────── */
+  .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 18px; }
+  .stat-box {
+    background: var(--blue-ultra);
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-box .stat-val { font-size: 28px; font-weight: 700; color: var(--blue-mid); font-family: 'Merriweather', serif; }
+  .stat-box .stat-lbl { font-size: 12px; color: var(--gray-400); margin-top: 3px; }
+
+  @media (max-width: 700px) {
+    .main-wrap { flex-direction: column; }
+    aside.sidebar { width: 100%; min-height: unset; border-right: none; border-bottom: var(--border); }
+    main { padding: 18px 14px; }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+    .res-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>🏫 <strong>Universidad de Manizales</strong> — Maestría en Educación y Transformación Digital</span>
+  <span>Herramientas Digitales para la Gestión Curricular · 2026</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-icon">💻</div>
+  <div class="header-text">
+    <h1>Fundamentos de la Informática</h1>
+    <p>Grado Sexto &nbsp;·&nbsp; Área: Tecnología e Informática &nbsp;·&nbsp; Modalidad Virtual</p>
+  </div>
+  <div class="header-meta">
+    <div>Año lectivo 2026</div>
+  </div>
+</header>
+
+<!-- TABS NAV -->
+<nav class="tabs" id="mainNav">
+  <button class="active" onclick="showPage('inicio', this)"><span class="tab-icon">🏠</span> Inicio</button>
+  <button onclick="showPage('programa', this)"><span class="tab-icon">📋</span> Programa</button>
+  <button onclick="showPage('tema1', this)"><span class="tab-icon">🕰️</span> Tema 1: Fases del PC</button>
+  <button onclick="showPage('tema2', this)"><span class="tab-icon">🖥️</span> Tema 2: Componentes</button>
+  <button onclick="showPage('tema3', this)"><span class="tab-icon">⚙️</span> Tema 3: S. Operativo</button>
+  <button onclick="showPage('evaluacion', this)"><span class="tab-icon">📝</span> Evaluación</button>
+  <button onclick="showPage('recursos', this)"><span class="tab-icon">📚</span> Recursos</button>
+</nav>
+
+<!-- BODY WRAP -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Navegación Rápida</div>
+    <div class="sidebar-item active" onclick="showPage('inicio', null)"><span class="sicon">🏠</span> Inicio del Curso</div>
+    <div class="sidebar-item" onclick="showPage('programa', null)"><span class="sicon">📋</span> Programa Curricular</div>
+
+    <div class="sidebar-label">Contenidos</div>
+    <div class="sidebar-item" onclick="showPage('tema1', null)"><span class="sicon">🕰️</span> Fases del PC <span class="sidebar-badge">T1</span></div>
+    <div class="sidebar-item" onclick="showPage('tema2', null)"><span class="sicon">🖥️</span> Componentes Básicos <span class="sidebar-badge">T2</span></div>
+    <div class="sidebar-item" onclick="showPage('tema3', null)"><span class="sicon">⚙️</span> Sistema Operativo <span class="sidebar-badge">T3</span></div>
+
+    <div class="sidebar-label">Herramientas</div>
+    <div class="sidebar-item" onclick="showPage('evaluacion', null)"><span class="sicon">📝</span> Quiz y Rúbrica</div>
+    <div class="sidebar-item" onclick="showPage('recursos', null)"><span class="sicon">📚</span> Banco de Recursos</div>
+
+    <div style="margin: 24px 16px 0; padding: 14px 14px; background: var(--blue-pale); border-radius: 8px;">
+      <div style="font-size: 11.5px; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px;">📊 Progreso del Curso</div>
+      <div style="font-size: 11px; color: var(--gray-400); margin-bottom: 5px;">Temas completados</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <div style="font-size: 11px; color: var(--blue-mid); text-align:right; margin-top:4px;">0 / 3 temas</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- MAIN CONTENT                            -->
+  <!-- ═══════════════════════════════════════ -->
+  <main>
+
+    <!-- ─── INICIO ─────────────────────────── -->
+    <div id="page-inicio" class="page active">
+      <div class="section-header">
+        <div class="section-icon">🏠</div>
+        <div class="section-title">
+          <h2>Bienvenida al Curso</h2>
+          <p>Fundamentos de la Informática · Grado Sexto · 2026</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        👋 <strong>¡Hola, estudiante!</strong> En este curso aprenderás los conceptos básicos de la informática: la historia y evolución del computador, sus componentes físicos y lógicos, y cómo funciona el sistema operativo. ¡Bienvenido a esta aventura tecnológica!
+      </div>
+
+      <div class="grid3">
+        <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Temas del Curso</div></div>
+        <div class="stat-box"><div class="stat-val">12</div><div class="stat-lbl">Actividades</div></div>
+        <div class="stat-box"><div class="stat-val">15</div><div class="stat-lbl">Semanas</div></div>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Objetivo General del Curso</h3>
+        <p>Desarrollar en el estudiante competencias básicas en el área de Tecnología e Informática, comprendiendo la historia, los componentes físicos y el funcionamiento del computador personal, promoviendo el pensamiento crítico, tecnológico y el uso responsable de los recursos digitales.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏆 Metas de Aprendizaje</h3>
+        <ul>
+          <li>Reconocer las generaciones del computador y su evolución histórica.</li>
+          <li>Identificar y describir los componentes básicos de hardware y software del PC.</li>
+          <li>Comprender el rol del sistema operativo y sus funciones principales.</li>
+          <li>Usar responsablemente las herramientas digitales del entorno educativo.</li>
+          <li>Desarrollar pensamiento computacional básico aplicado a problemas cotidianos.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📅 Estructura del Curso</h3>
+        <table class="sched-table">
+          <thead>
+            <tr><th>Semanas</th><th>Tema</th><th>Actividades clave</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 – 5</td>
+              <td>Tema 1: Fases del Desarrollo del PC</td>
+              <td>Línea del tiempo, presentación, quiz 1</td>
+              <td><span class="pill active">🔶 En curso</span></td>
+            </tr>
+            <tr>
+              <td>6 – 10</td>
+              <td>Tema 2: Componentes Básicos del PC</td>
+              <td>Infografía, actividad práctica, quiz 2</td>
+              <td><span class="pill pending">⬜ Pendiente</span></td>
+            </tr>
+            <tr>
+              <td>11 – 15</td>
+              <td>Tema 3: Sistema Operativo</td>
+              <td>Exploración SO, mapa conceptual, quiz 3</td>
+              <td><span class="pill pending">⬜ Pendiente</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>📌 Metodología del Curso</h3>
+        <p>El curso se desarrolla bajo un enfoque <strong>virtual asíncrono</strong> con apoyo de recursos multimedia. Cada tema incluye:</p>
+        <ul style="margin-top:8px">
+          <li><strong>Teoría:</strong> videos tutoriales, presentaciones y lecturas en PDF.</li>
+          <li><strong>Actividades:</strong> talleres, mapas conceptuales e infografías.</li>
+          <li><strong>Evaluación:</strong> quiz de opción múltiple y entrega de actividad práctica.</li>
+          <li><strong>Retroalimentación:</strong> el docente retroalimenta en máximo 72 horas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ─── PROGRAMA ────────────────────────── -->
+    <div id="page-programa" class="page">
+      <div class="section-header">
+        <div class="section-icon orange">📋</div>
+        <div class="section-title">
+          <h2>Programa Curricular</h2>
+          <p>Diseño del curso — Grado Sexto</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📄 Información General</h3>
+        <table class="sched-table">
+          <tbody>
+            <tr><td><strong>Asignatura</strong></td><td>Tecnología e Informática</td></tr>
+            <tr><td><strong>Nivel / Grado</strong></td><td>Básica Secundaria · Grado 6°</td></tr>
+            <tr><td><strong>Clase</strong></td><td>Fundamentos de la Informática</td></tr>
+            <tr><td><strong>Intensidad horaria</strong></td><td>2 horas semanales · 30 horas totales</td></tr>
+            <tr><td><strong>Modalidad</strong></td><td>Virtual — Plataforma LMS</td></tr>
+            <tr><td><strong>Estándar básico</strong></td><td>Reconoce principios y conceptos propios de la tecnología y momentos de la historia que le han permitido al hombre transformar el entorno.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>🗂️ Mapa de Contenidos</h3>
+        <div class="res-grid" style="margin-top:10px;">
+          <div style="background:var(--blue-ultra);border:var(--border);border-radius:8px;padding:14px;border-top:4px solid var(--blue-mid)">
+            <div style="font-weight:700;color:var(--blue-dark);font-size:13px;margin-bottom:8px;">📌 Tema 1</div>
+            <div style="font-size:12.5px;color:var(--gray-700);">Fases del Desarrollo del PC<br><br>· Generaciones del computador<br>· Evolución tecnológica<br>· Línea del tiempo histórica</div>
+          </div>
+          <div style="background:var(--blue-ultra);border:var(--border);border-radius:8px;padding:14px;border-top:4px solid var(--accent)">
+            <div style="font-weight:700;color:var(--blue-dark);font-size:13px;margin-bottom:8px;">📌 Tema 2</div>
+            <div style="font-size:12.5px;color:var(--gray-700);">Componentes Básicos del PC<br><br>· Hardware interno y externo<br>· Software y sistema operativo<br>· Periféricos E/S</div>
+          </div>
+          <div style="background:var(--blue-ultra);border:var(--border);border-radius:8px;padding:14px;border-top:4px solid #2e8b57;grid-column:span 2">
+            <div style="font-weight:700;color:var(--blue-dark);font-size:13px;margin-bottom:8px;">📌 Tema 3</div>
+            <div style="font-size:12.5px;color:var(--gray-700);">Sistema Operativo<br><br>· Definición y funciones &nbsp;·&nbsp; Tipos de SO &nbsp;·&nbsp; Interfaz gráfica y escritorio &nbsp;·&nbsp; Windows, Linux, MacOS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚖️ Sistema de Evaluación</h3>
+        <table class="sched-table">
+          <thead><tr><th>Componente</th><th>Instrumento</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>Quiz Tema 1</td><td>Cuestionario en línea — 10 preguntas</td><td><strong>15%</strong></td></tr>
+            <tr><td>Quiz Tema 2</td><td>Cuestionario en línea — 10 preguntas</td><td><strong>15%</strong></td></tr>
+            <tr><td>Quiz Tema 3</td><td>Cuestionario en línea — 10 preguntas</td><td><strong>15%</strong></td></tr>
+            <tr><td>Actividades (3)</td><td>Entrega de talleres / infografía / mapa conceptual</td><td><strong>30%</strong></td></tr>
+            <tr><td>Participación</td><td>Foros, comentarios, puntualidad</td><td><strong>10%</strong></td></tr>
+            <tr><td>Evaluación final</td><td>Prueba integradora + presentación oral</td><td><strong>15%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>💡 Competencias a Desarrollar</h3>
+        <span class="tag blue">Pensamiento tecnológico</span>
+        <span class="tag orange">Resolución de problemas</span>
+        <span class="tag green">Alfabetización digital</span>
+        <span class="tag purple">Comunicación efectiva</span>
+        <span class="tag blue">Aprendizaje autónomo</span>
+        <span class="tag orange">Trabajo colaborativo</span>
+      </div>
+    </div>
+
+    <!-- ─── TEMA 1 ───────────────────────────── -->
+    <div id="page-tema1" class="page">
+      <div class="section-header">
+        <div class="section-icon">🕰️</div>
+        <div class="section-title">
+          <h2>Tema 1: Fases del Desarrollo del PC</h2>
+          <p>Generaciones del computador · Historia y evolución · Semanas 1 a 5</p>
+        </div>
+      </div>
+
+      <div class="info-box">🎯 <strong>Objetivo:</strong> Reconocer los elementos y etapas que permitieron la evolución del computador, identificando las características de cada generación tecnológica.</div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t1-theory')">
+          <div class="topic-num">📖</div>
+          <div class="topic-title">Teoría — Contenidos de la Unidad</div>
+          <div class="topic-arrow" id="arrow-t1-theory">▼</div>
+        </div>
+        <div class="topic-body" id="t1-theory">
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📽️ Videos de Aprendizaje</h3>
+            <p style="margin-bottom:10px;">Mira estos videos para conocer la fascinante historia del computador:</p>
+            <div class="res-grid">
+              <a class="res-link" href="https://www.youtube.com/watch?v=o_78Ue_EUeI&list=PL2Z95CSZ1N4HLqf215jj9ZJgmWIXm7gOo" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Historia del Computador</strong><span>YouTube · Lista de reproducción completa · Recomendado</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=vkDdCneSRO0&list=PL49mtc79R0IN8lxJLH-S-6EHsvYPNuFMv" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Generaciones del PC</strong><span>YouTube · Serie educativa · Fundamentos</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=MrdDCOW25Us&list=PL1TTQQdER7Z2i8u8qhnHodeE5UYjvsMXb" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Evolución Tecnológica</strong><span>YouTube · Serie completa · Complementario</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=AkFi90lZmXA" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>1ª a 5ª Generación</strong><span>YouTube · Resumen visual animado</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📄 Lecturas y PDFs</h3>
+            <div class="res-grid">
+              <a class="res-link" href="https://cedlavictoria.edu.co/wp-content/uploads/2020/08/Guia-AGOSTO-grado-sexto-Informatica.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Guía Informática Grado 6°</strong><span>PDF · Colegio La Victoria · Evolución del PC</span></div>
+              </a>
+              <a class="res-link" href="https://gc.scalahed.com/recursos/files/r161r/w23942w/unidad_1/Evolucion_de_las_computadoras.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Evolución de las Computadoras</strong><span>PDF · SCALA · 1ª a 6ª Generación detallada</span></div>
+              </a>
+              <a class="res-link" href="https://minutodediosfeyalegria.colegiosonline.com/uploads/articulos/9a4175726f1383e50614355c7de799d9e31f4382.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Guía de Aprendizaje Nº1</strong><span>PDF · Hardware y Software · Grado 6°</span></div>
+              </a>
+              <a class="res-link" href="https://sites.google.com/site/infotecnodavinci/Inicio/informatica/grado-sexto" target="_blank">
+                <div class="res-icon web">🌐</div>
+                <div class="res-text"><strong>Infotecno Davinci — 6°</strong><span>Sitio web educativo · Videos y actividades</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📌 Resumen: Las 5 Generaciones del Computador</h3>
+            <table class="sched-table">
+              <thead><tr><th>Generación</th><th>Período</th><th>Tecnología clave</th><th>Características</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1ª</strong></td><td>1940 – 1956</td><td>Tubos de vacío</td><td>Enormes, lentos, alto consumo eléctrico</td></tr>
+                <tr><td><strong>2ª</strong></td><td>1956 – 1963</td><td>Transistores</td><td>Más pequeños, rápidos y confiables</td></tr>
+                <tr><td><strong>3ª</strong></td><td>1964 – 1971</td><td>Circuitos integrados</td><td>Miniaturización, menor costo</td></tr>
+                <tr><td><strong>4ª</strong></td><td>1971 – 1981</td><td>Microprocesadores</td><td>PC para el hogar, mayor capacidad</td></tr>
+                <tr><td><strong>5ª</strong></td><td>1982 – hoy</td><td>Inteligencia Artificial</td><td>Internet, portabilidad, nube, IA</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t1-act')">
+          <div class="topic-num">✏️</div>
+          <div class="topic-title">Actividades de Aprendizaje</div>
+          <div class="topic-arrow" id="arrow-t1-act">▼</div>
+        </div>
+        <div class="topic-body" id="t1-act">
+          <div class="alert">📌 <strong>Instrucciones:</strong> Realiza cada actividad en orden. Guarda tus producciones para la evaluación final.</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><p><strong>Actividad 1.1 — Línea del tiempo:</strong> Diseña una línea del tiempo con las 5 generaciones del computador incluyendo imagen representativa, período y tecnología clave. Puedes usar Canva, PowerPoint o papel.</p></div>
+            <div class="step"><div class="step-num">2</div><p><strong>Actividad 1.2 — Reflexión escrita:</strong> Responde en mínimo 10 renglones: ¿Cómo crees que ha cambiado la vida de las personas gracias a la evolución del computador? Da 3 ejemplos concretos.</p></div>
+            <div class="step"><div class="step-num">3</div><p><strong>Actividad 1.3 — Comparación:</strong> Elige una generación del computador y compara su tecnología con un dispositivo moderno (smartphone, tablet). Presenta tu comparación en una tabla de dos columnas.</p></div>
+          </div>
+          <div style="margin-top:12px;padding:12px 14px;background:var(--blue-ultra);border-radius:8px;font-size:12.5px;color:var(--blue-dark)">
+            <strong>📬 Entrega:</strong> Sube tus actividades en la tarea habilitada en el LMS antes de la semana 5 · <strong>Formato:</strong> PDF o imagen.
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t1-quiz')">
+          <div class="topic-num">📝</div>
+          <div class="topic-title">Quiz Tema 1 — Muestra de práctica</div>
+          <div class="topic-arrow" id="arrow-t1-quiz">▼</div>
+        </div>
+        <div class="topic-body" id="t1-quiz">
+          <p style="font-size:13px;color:var(--gray-400);margin-bottom:14px;">Practica con estas preguntas de muestra. El quiz oficial estará habilitado en el LMS.</p>
+          <div class="quiz-q">
+            <p>1. ¿Qué tecnología caracteriza a la PRIMERA generación de computadores?</p>
+            <label class="quiz-opt"><input type="radio" name="q1" value="a"> Transistores</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="b"> Tubos de vacío</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="c"> Circuitos integrados</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="d"> Microprocesadores</label>
+          </div>
+          <div class="quiz-q">
+            <p>2. ¿En qué generación aparece el microprocesador como tecnología principal?</p>
+            <label class="quiz-opt"><input type="radio" name="q2" value="a"> Primera</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="b"> Segunda</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="c"> Tercera</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="d"> Cuarta</label>
+          </div>
+          <div class="quiz-q">
+            <p>3. ¿Cuál era el principal problema de los computadores de primera generación?</p>
+            <label class="quiz-opt"><input type="radio" name="q3" value="a"> Eran muy pequeños y lentos</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="b"> Eran enormes, lentos y consumían mucha energía</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="c"> No podían conectarse a internet</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="d"> Solo funcionaban con inteligencia artificial</label>
+          </div>
+          <button class="btn-quiz" onclick="checkQuiz1()">✅ Verificar respuestas</button>
+          <div id="quiz-result-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TEMA 2 ───────────────────────────── -->
+    <div id="page-tema2" class="page">
+      <div class="section-header">
+        <div class="section-icon orange">🖥️</div>
+        <div class="section-title">
+          <h2>Tema 2: Componentes Básicos del PC</h2>
+          <p>Hardware · Software · Periféricos · Semanas 6 a 10</p>
+        </div>
+      </div>
+
+      <div class="info-box">🎯 <strong>Objetivo:</strong> Identificar y describir los componentes físicos y lógicos del computador, comprendiendo la diferencia entre hardware, software y periféricos.</div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t2-theory')" style="background:linear-gradient(90deg,#7a3800,#c06010)">
+          <div class="topic-num">📖</div>
+          <div class="topic-title">Teoría — Contenidos de la Unidad</div>
+          <div class="topic-arrow" id="arrow-t2-theory">▼</div>
+        </div>
+        <div class="topic-body" id="t2-theory">
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📽️ Videos de Aprendizaje</h3>
+            <div class="res-grid">
+              <a class="res-link" href="https://www.youtube.com/watch?v=vkDdCneSRO0" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Componentes del PC</strong><span>YouTube · Hardware completo explicado</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=G2nnRlMEFGo" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Hardware vs Software</strong><span>YouTube · Diferencias claras para estudiantes</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=d3o_3OpLkrI" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Partes internas del PC</strong><span>YouTube · CPU, RAM, disco duro explicados</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=MrdDCOW25Us" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Periféricos de E/S</strong><span>YouTube · Dispositivos entrada y salida</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📄 PDFs y Lecturas</h3>
+            <div class="res-grid">
+              <a class="res-link" href="https://www.apuntesmareaverde.org.es/grupos/tec/loe/1eso/ordenador.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Hardware y Software — Ordenador</strong><span>PDF · Apuntes Marca Verde · Muy completo</span></div>
+              </a>
+              <a class="res-link" href="https://www.webcolegios.com/file/183cac.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Guía 5: Sistema de Computación</strong><span>PDF · WebColegios · Hardware básico y complementario</span></div>
+              </a>
+              <a class="res-link" href="https://cs.uns.edu.ar/materias/iocp/downloads/Clases%20Teoricas/Clase-01-Conceptos-basicos-Hardware.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Conceptos básicos de Hardware</strong><span>PDF · UNS Argentina · Universitario adaptado</span></div>
+              </a>
+              <a class="res-link" href="https://sites.google.com/site/migueltecnologia/2%C2%BA-eso/2o-eso/teor%C3%ADa/tema-9-el-sistema-informtico" target="_blank">
+                <div class="res-icon web">🌐</div>
+                <div class="res-text"><strong>Tema: Sistema Informático</strong><span>Web · MiguelTecnología · Completo con imágenes</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🖥️ Cuadro Resumen: Hardware vs Software</h3>
+            <table class="sched-table">
+              <thead><tr><th>Característica</th><th>Hardware</th><th>Software</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Definición</strong></td><td>Componentes físicos del PC</td><td>Programas e instrucciones lógicas</td></tr>
+                <tr><td><strong>¿Se puede tocar?</strong></td><td>✅ Sí</td><td>❌ No</td></tr>
+                <tr><td><strong>Ejemplos internos</strong></td><td>CPU, RAM, disco duro, placa madre</td><td>Sistema operativo, BIOS</td></tr>
+                <tr><td><strong>Ejemplos externos</strong></td><td>Teclado, mouse, monitor, impresora</td><td>Word, Excel, Chrome, juegos</td></tr>
+                <tr><td><strong>Categorías</strong></td><td>Básico / Complementario / Periférico</td><td>Sistema / Aplicación / Utilitario</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t2-act')" style="background:linear-gradient(90deg,#7a3800,#c06010)">
+          <div class="topic-num">✏️</div>
+          <div class="topic-title">Actividades de Aprendizaje</div>
+          <div class="topic-arrow" id="arrow-t2-act">▼</div>
+        </div>
+        <div class="topic-body" id="t2-act">
+          <div class="alert">📌 Elige al menos 2 de estas 3 actividades para entregar. La actividad 2.2 es <strong>obligatoria</strong>.</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><p><strong>Actividad 2.1 — Infografía:</strong> Crea una infografía que muestre los componentes internos del PC con su función. Usa Canva, Piktochart o dibújala a mano.</p></div>
+            <div class="step"><div class="step-num">2</div><p><strong>Actividad 2.2 (Obligatoria) — Clasificación:</strong> Elabora una tabla con 10 componentes de tu casa o colegio, clasificándolos en: hardware básico / hardware periférico de entrada / hardware periférico de salida / software.</p></div>
+            <div class="step"><div class="step-num">3</div><p><strong>Actividad 2.3 — Video corto:</strong> Graba un video de máximo 3 minutos señalando y explicando los componentes visibles de un computador real (el del colegio, de tu casa o de una imagen).</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t2-quiz')" style="background:linear-gradient(90deg,#7a3800,#c06010)">
+          <div class="topic-num">📝</div>
+          <div class="topic-title">Quiz Tema 2 — Muestra de práctica</div>
+          <div class="topic-arrow" id="arrow-t2-quiz">▼</div>
+        </div>
+        <div class="topic-body" id="t2-quiz">
+          <div class="quiz-q">
+            <p>1. ¿Cuál de estos elementos es considerado hardware?</p>
+            <label class="quiz-opt"><input type="radio" name="q2-1" value="a"> El sistema operativo Windows</label>
+            <label class="quiz-opt"><input type="radio" name="q2-1" value="b"> La memoria RAM</label>
+            <label class="quiz-opt"><input type="radio" name="q2-1" value="c"> El programa Microsoft Word</label>
+            <label class="quiz-opt"><input type="radio" name="q2-1" value="d"> El antivirus</label>
+          </div>
+          <div class="quiz-q">
+            <p>2. ¿Cuál es la función principal de la memoria RAM?</p>
+            <label class="quiz-opt"><input type="radio" name="q2-2" value="a"> Almacenar información de forma permanente</label>
+            <label class="quiz-opt"><input type="radio" name="q2-2" value="b"> Almacenar temporalmente los datos que se están usando</label>
+            <label class="quiz-opt"><input type="radio" name="q2-2" value="c"> Controlar todos los periféricos</label>
+            <label class="quiz-opt"><input type="radio" name="q2-2" value="d"> Conectar el PC a internet</label>
+          </div>
+          <div class="quiz-q">
+            <p>3. ¿Cuál de estos es un periférico de SALIDA?</p>
+            <label class="quiz-opt"><input type="radio" name="q2-3" value="a"> Teclado</label>
+            <label class="quiz-opt"><input type="radio" name="q2-3" value="b"> Mouse</label>
+            <label class="quiz-opt"><input type="radio" name="q2-3" value="c"> Monitor</label>
+            <label class="quiz-opt"><input type="radio" name="q2-3" value="d"> Micrófono</label>
+          </div>
+          <button class="btn-quiz" onclick="checkQuiz2()">✅ Verificar respuestas</button>
+          <div id="quiz-result-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TEMA 3 ───────────────────────────── -->
+    <div id="page-tema3" class="page">
+      <div class="section-header">
+        <div class="section-icon green">⚙️</div>
+        <div class="section-title">
+          <h2>Tema 3: Sistema Operativo</h2>
+          <p>Funciones · Tipos de SO · Interfaz gráfica · Semanas 11 a 15</p>
+        </div>
+      </div>
+
+      <div class="info-box">🎯 <strong>Objetivo:</strong> Comprender qué es un sistema operativo, reconocer sus funciones y diferenciar los principales tipos existentes en el mercado.</div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t3-theory')" style="background:linear-gradient(90deg,#1a5e30,#2e8b57)">
+          <div class="topic-num">📖</div>
+          <div class="topic-title">Teoría — Contenidos de la Unidad</div>
+          <div class="topic-arrow" id="arrow-t3-theory">▼</div>
+        </div>
+        <div class="topic-body" id="t3-theory">
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📽️ Videos de Aprendizaje</h3>
+            <div class="res-grid">
+              <a class="res-link" href="https://www.youtube.com/watch?v=MrdDCOW25Us&list=PL1TTQQdER7Z2i8u8qhnHodeE5UYjvsMXb" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>¿Qué es un Sistema Operativo?</strong><span>YouTube · Lista educativa completa</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=9dGuCjYOEEQ" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Windows, Linux, macOS</strong><span>YouTube · Comparativa para estudiantes</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=ux4Y3pmQNi0" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Funciones del SO</strong><span>YouTube · Gestión de recursos y procesos</span></div>
+              </a>
+              <a class="res-link" href="https://www.youtube.com/watch?v=DKfS5Dp-LCw" target="_blank">
+                <div class="res-icon vid">▶️</div>
+                <div class="res-text"><strong>Interfaz Gráfica (GUI)</strong><span>YouTube · Escritorio y elementos básicos</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📄 PDFs y Lecturas</h3>
+            <div class="res-grid">
+              <a class="res-link" href="https://minutodediosfeyalegria.colegiosonline.com/uploads/articulos/9a4175726f1383e50614355c7de799d9e31f4382.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Guía: Sistema Operativo Windows</strong><span>PDF · Escritorio, ventanas, iconos</span></div>
+              </a>
+              <a class="res-link" href="https://www.webcolegios.com/file/93d243.pdf" target="_blank">
+                <div class="res-icon pdf">📕</div>
+                <div class="res-text"><strong>Guía Tecnología e Informática 6°</strong><span>PDF · WebColegios · Innovación tecnológica</span></div>
+              </a>
+              <a class="res-link" href="https://sites.google.com/site/migueltecnologia/2%C2%BA-eso/2o-eso/teor%C3%ADa/tema-9-el-sistema-informtico" target="_blank">
+                <div class="res-icon web">🌐</div>
+                <div class="res-text"><strong>Sistemas Operativos — Tipos</strong><span>Web · Windows, Linux, MacOS, Android</span></div>
+              </a>
+              <a class="res-link" href="https://bachilleratovirtual.com/aula/course/view.php?id=109" target="_blank">
+                <div class="res-icon web">🌐</div>
+                <div class="res-text"><strong>Aula Virtual — Tecnología 6° y 7°</strong><span>Web · Bachillerato Virtual completo</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>⚙️ Tipos de Sistema Operativo</h3>
+            <table class="sched-table">
+              <thead><tr><th>S.O.</th><th>Empresa</th><th>Dispositivos</th><th>Característica</th></tr></thead>
+              <tbody>
+                <tr><td><strong>🪟 Windows</strong></td><td>Microsoft</td><td>PC, Laptop</td><td>El más usado en el mundo. Interfaz gráfica amigable.</td></tr>
+                <tr><td><strong>🍎 macOS</strong></td><td>Apple</td><td>Mac, iMac</td><td>Exclusivo de Apple. Estable y elegante.</td></tr>
+                <tr><td><strong>🐧 Linux</strong></td><td>Comunidad libre</td><td>PC, Servidores</td><td>Gratuito y de código abierto. Ubuntu es el más conocido.</td></tr>
+                <tr><td><strong>📱 Android</strong></td><td>Google</td><td>Smartphones, Tablets</td><td>El más usado en móviles. Basado en Linux.</td></tr>
+                <tr><td><strong>🍏 iOS</strong></td><td>Apple</td><td>iPhone, iPad</td><td>Exclusivo de dispositivos Apple. Muy seguro.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t3-act')" style="background:linear-gradient(90deg,#1a5e30,#2e8b57)">
+          <div class="topic-num">✏️</div>
+          <div class="topic-title">Actividades de Aprendizaje</div>
+          <div class="topic-arrow" id="arrow-t3-act">▼</div>
+        </div>
+        <div class="topic-body" id="t3-act">
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><p><strong>Actividad 3.1 — Mapa conceptual:</strong> Elabora un mapa conceptual del sistema operativo incluyendo: definición, funciones principales (gestión de memoria, archivos, procesos) y tipos de SO.</p></div>
+            <div class="step"><div class="step-num">2</div><p><strong>Actividad 3.2 — Exploración:</strong> Identifica el sistema operativo del computador que usas, su versión y 5 elementos del escritorio. Toma una captura de pantalla y explica cada elemento.</p></div>
+            <div class="step"><div class="step-num">3</div><p><strong>Actividad 3.3 — Comparación:</strong> Investiga las diferencias entre Windows y Linux. Presenta una tabla comparativa de mínimo 6 criterios: costo, seguridad, facilidad de uso, etc.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-header" onclick="toggleTopic('t3-quiz')" style="background:linear-gradient(90deg,#1a5e30,#2e8b57)">
+          <div class="topic-num">📝</div>
+          <div class="topic-title">Quiz Tema 3 — Muestra de práctica</div>
+          <div class="topic-arrow" id="arrow-t3-quiz">▼</div>
+        </div>
+        <div class="topic-body" id="t3-quiz">
+          <div class="quiz-q">
+            <p>1. ¿Qué es un sistema operativo?</p>
+            <label class="quiz-opt"><input type="radio" name="q3-1" value="a"> Un componente físico del PC</label>
+            <label class="quiz-opt"><input type="radio" name="q3-1" value="b"> Un conjunto de programas que gestiona los recursos del computador</label>
+            <label class="quiz-opt"><input type="radio" name="q3-1" value="c"> Un tipo de hardware externo</label>
+            <label class="quiz-opt"><input type="radio" name="q3-1" value="d"> Solo el escritorio del computador</label>
+          </div>
+          <div class="quiz-q">
+            <p>2. ¿Cuál sistema operativo es gratuito y de código abierto?</p>
+            <label class="quiz-opt"><input type="radio" name="q3-2" value="a"> Windows</label>
+            <label class="quiz-opt"><input type="radio" name="q3-2" value="b"> macOS</label>
+            <label class="quiz-opt"><input type="radio" name="q3-2" value="c"> Linux</label>
+            <label class="quiz-opt"><input type="radio" name="q3-2" value="d"> iOS</label>
+          </div>
+          <div class="quiz-q">
+            <p>3. ¿Qué función cumple el sistema operativo al encender el PC?</p>
+            <label class="quiz-opt"><input type="radio" name="q3-3" value="a"> Diseña la página de inicio del navegador</label>
+            <label class="quiz-opt"><input type="radio" name="q3-3" value="b"> Verifica que el hardware esté listo y carga el entorno de trabajo</label>
+            <label class="quiz-opt"><input type="radio" name="q3-3" value="c"> Instala automáticamente los programas</label>
+            <label class="quiz-opt"><input type="radio" name="q3-3" value="d"> Formatea el disco duro</label>
+          </div>
+          <button class="btn-quiz" onclick="checkQuiz3()">✅ Verificar respuestas</button>
+          <div id="quiz-result-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── EVALUACIÓN ─────────────────────── -->
+    <div id="page-evaluacion" class="page">
+      <div class="section-header">
+        <div class="section-icon purple">📝</div>
+        <div class="section-title">
+          <h2>Evaluación del Curso</h2>
+          <p>Criterios · Rúbricas · Estrategias · Retroalimentación</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📊 Distribución de la Calificación</h3>
+        <table class="sched-table">
+          <thead><tr><th>Componente</th><th>Instrumento</th><th>Ponderación</th><th>Semana</th></tr></thead>
+          <tbody>
+            <tr><td>Quiz Tema 1</td><td>10 preguntas opción múltiple (LMS)</td><td><strong>15%</strong></td><td>5</td></tr>
+            <tr><td>Actividades Tema 1</td><td>Línea del tiempo + Reflexión</td><td><strong>10%</strong></td><td>5</td></tr>
+            <tr><td>Quiz Tema 2</td><td>10 preguntas opción múltiple (LMS)</td><td><strong>15%</strong></td><td>10</td></tr>
+            <tr><td>Actividades Tema 2</td><td>Infografía + Clasificación</td><td><strong>10%</strong></td><td>10</td></tr>
+            <tr><td>Quiz Tema 3</td><td>10 preguntas opción múltiple (LMS)</td><td><strong>15%</strong></td><td>15</td></tr>
+            <tr><td>Actividades Tema 3</td><td>Mapa conceptual + Comparación</td><td><strong>10%</strong></td><td>15</td></tr>
+            <tr><td>Participación y foros</td><td>Calidad y puntualidad de aportes</td><td><strong>10%</strong></td><td>Continuo</td></tr>
+            <tr><td>Evaluación final</td><td>Prueba integradora + Presentación oral</td><td><strong>15%</strong></td><td>16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>📋 Rúbrica General de Actividades</h3>
+        <div style="overflow-x:auto">
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th style="width:18%">Criterio</th>
+              <th>Excelente <span class="score-badge green">4 – 5</span></th>
+              <th>Satisfactorio <span class="score-badge">3 – 3.9</span></th>
+              <th>En proceso <span class="score-badge gold">2 – 2.9</span></th>
+              <th>Insuficiente <span class="score-badge red">1 – 1.9</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Contenido y precisión</strong></td>
+              <td>Información completa, precisa y bien argumentada. Cita fuentes.</td>
+              <td>Información correcta con alguna omisión menor.</td>
+              <td>Información parcial o con algunos errores.</td>
+              <td>Información incorrecta, incompleta o no relacionada.</td>
+            </tr>
+            <tr>
+              <td><strong>Organización y presentación</strong></td>
+              <td>Muy bien organizado, visualmente atractivo y fácil de leer.</td>
+              <td>Buena organización con pequeños detalles por mejorar.</td>
+              <td>Organización básica, presentación descuidada.</td>
+              <td>Sin organización evidente. Muy difícil de leer.</td>
+            </tr>
+            <tr>
+              <td><strong>Uso de recursos digitales</strong></td>
+              <td>Usa herramientas digitales creativas y apropiadas.</td>
+              <td>Usa herramientas básicas correctamente.</td>
+              <td>Uso limitado o inadecuado de herramientas.</td>
+              <td>No usa herramientas digitales solicitadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Entrega y puntualidad</strong></td>
+              <td>Entrega en el tiempo indicado con todos los componentes.</td>
+              <td>Entrega a tiempo pero falta algún componente.</td>
+              <td>Entrega tardía pero completa.</td>
+              <td>No entregó o entregó muy incompleto.</td>
+            </tr>
+            <tr>
+              <td><strong>Comprensión del tema</strong></td>
+              <td>Demuestra comprensión profunda con ejemplos propios y originales.</td>
+              <td>Demuestra comprensión adecuada del tema central.</td>
+              <td>Comprensión básica; depende solo del material dado.</td>
+              <td>No demuestra comprensión del tema.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💬 Estrategias de Motivación y Seguimiento</h3>
+        <div class="steps" style="margin-top:8px;">
+          <div class="step"><div class="step-num">🏅</div><p><strong>Insignias digitales:</strong> Al completar cada tema se otorga una insignia de logro visible en el perfil del LMS.</p></div>
+          <div class="step"><div class="step-num">📊</div><p><strong>Tablero de progreso:</strong> Cada estudiante puede ver su avance en tiempo real dentro del LMS.</p></div>
+          <div class="step"><div class="step-num">💬</div><p><strong>Foros de participación:</strong> Espacio para compartir dudas, reflexiones y hallazgos con compañeros.</p></div>
+          <div class="step"><div class="step-num">⏰</div><p><strong>Recordatorios automáticos:</strong> El LMS envía notificaciones 48h antes de cada fecha de entrega.</p></div>
+          <div class="step"><div class="step-num">🔁</div><p><strong>Retroalimentación oportuna:</strong> El docente responde actividades en máximo 72 horas con comentarios específicos y constructivos.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── RECURSOS ────────────────────────── -->
+    <div id="page-recursos" class="page">
+      <div class="section-header">
+        <div class="section-icon">📚</div>
+        <div class="section-title">
+          <h2>Banco de Recursos Educativos</h2>
+          <p>Videos · PDFs · Sitios web · Herramientas digitales</p>
+        </div>
+      </div>
+
+      <div class="info-box">📌 Todos los recursos están seleccionados para estudiantes de grado 6°. Haz clic en cada uno para abrirlo.</div>
+
+      <div class="card">
+        <h3>🎬 Videos — Canal YouTube del Curso</h3>
+        <div class="res-grid">
+          <a class="res-link" href="https://www.youtube.com/watch?v=o_78Ue_EUeI&list=PL2Z95CSZ1N4HLqf215jj9ZJgmWIXm7gOo" target="_blank">
+            <div class="res-icon vid">▶️</div>
+            <div class="res-text"><strong>Lista 1: Historia del Computador</strong><span>YouTube · Playlist completa · Tema 1</span></div>
+          </a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=vkDdCneSRO0&list=PL49mtc79R0IN8lxJLH-S-6EHsvYPNuFMv" target="_blank">
+            <div class="res-icon vid">▶️</div>
+            <div class="res-text"><strong>Lista 2: Fundamentos PC</strong><span>YouTube · Playlist completa · Temas 1 y 2</span></div>
+          </a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=MrdDCOW25Us&list=PL1TTQQdER7Z2i8u8qhnHodeE5UYjvsMXb" target="_blank">
+            <div class="res-icon vid">▶️</div>
+            <div class="res-text"><strong>Lista 3: Sistema Operativo</strong><span>YouTube · Playlist completa · Tema 3</span></div>
+          </a>
+          <a class="res-link" href="https://www.youtube.com/c/computerworldesp" target="_blank">
+            <div class="res-icon vid">▶️</div>
+            <div class="res-text"><strong>Canal Computer World</strong><span>YouTube · Tecnología en español</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📕 PDFs Educativos</h3>
+        <div class="res-grid">
+          <a class="res-link" href="https://cedlavictoria.edu.co/wp-content/uploads/2020/08/Guia-AGOSTO-grado-sexto-Informatica.pdf" target="_blank">
+            <div class="res-icon pdf">📕</div>
+            <div class="res-text"><strong>Guía Informática Grado 6°</strong><span>Colegio La Victoria · Evolución del PC</span></div>
+          </a>
+          <a class="res-link" href="https://gc.scalahed.com/recursos/files/r161r/w23942w/unidad_1/Evolucion_de_las_computadoras.pdf" target="_blank">
+            <div class="res-icon pdf">📕</div>
+            <div class="res-text"><strong>Evolución de las Computadoras</strong><span>SCALA · Generaciones 1ª a 6ª</span></div>
+          </a>
+          <a class="res-link" href="https://minutodediosfeyalegria.colegiosonline.com/uploads/articulos/9a4175726f1383e50614355c7de799d9e31f4382.pdf" target="_blank">
+            <div class="res-icon pdf">📕</div>
+            <div class="res-text"><strong>Hardware, Software y SO</strong><span>Minuto de Dios · Guía de Aprendizaje</span></div>
+          </a>
+          <a class="res-link" href="https://www.apuntesmareaverde.org.es/grupos/tec/loe/1eso/ordenador.pdf" target="_blank">
+            <div class="res-icon pdf">📕</div>
+            <div class="res-text"><strong>El Ordenador — H/S</strong><span>Apuntes Marea Verde · Muy completo</span></div>
+          </a>
+          <a class="res-link" href="https://www.webcolegios.com/file/183cac.pdf" target="_blank">
+            <div class="res-icon pdf">📕</div>
+            <div class="res-text"><strong>Sistema de Computación</strong><span>WebColegios · Hardware básico</span></div>
+          </a>
+          <a class="res-link" href="https://www.webcolegios.com/file/93d243.pdf" target="_blank">
+            <div class="res-icon pdf">📕</div>
+            <div class="res-text"><strong>Tecnología e Informática Guía 1</strong><span>WebColegios · Innovación tecnológica</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌐 Sitios Web Educativos</h3>
+        <div class="res-grid">
+          <a class="res-link" href="https://sites.google.com/site/infotecnodavinci/Inicio/informatica/grado-sexto" target="_blank">
+            <div class="res-icon web">🌐</div>
+            <div class="res-text"><strong>Infotecno Davinci</strong><span>Recursos completos Grado 6° Colombia</span></div>
+          </a>
+          <a class="res-link" href="https://bachilleratovirtual.com/aula/course/view.php?id=109" target="_blank">
+            <div class="res-icon web">🌐</div>
+            <div class="res-text"><strong>Bachillerato Virtual</strong><span>Tecnología e Informática 6° y 7°</span></div>
+          </a>
+          <a class="res-link" href="https://tecnoinfoamiritmo.jimdofree.com/inform%C3%A1tica-6-periodo-1/" target="_blank">
+            <div class="res-icon web">🌐</div>
+            <div class="res-text"><strong>TecnoInfo Amirítmo</strong><span>Informática 6° — Período 1</span></div>
+          </a>
+          <a class="res-link" href="https://sites.google.com/site/migueltecnologia/2%C2%BA-eso/2o-eso/teor%C3%ADa/tema-9-el-sistema-informtico" target="_blank">
+            <div class="res-icon web">🌐</div>
+            <div class="res-text"><strong>Miguel Tecnología</strong><span>Hardware, Software y SO detallados</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🛠️ Herramientas para Actividades</h3>
+        <div class="res-grid">
+          <a class="res-link" href="https://www.canva.com" target="_blank">
+            <div class="res-icon act">🎨</div>
+            <div class="res-text"><strong>Canva</strong><span>Crear infografías, líneas de tiempo y presentaciones</span></div>
+          </a>
+          <a class="res-link" href="https://www.mindmaps.app" target="_blank">
+            <div class="res-icon act">🧠</div>
+            <div class="res-text"><strong>MindMaps.app</strong><span>Mapas conceptuales en línea gratuito</span></div>
+          </a>
+          <a class="res-link" href="https://quizlet.com" target="_blank">
+            <div class="res-icon act">📚</div>
+            <div class="res-text"><strong>Quizlet</strong><span>Tarjetas de estudio interactivas</span></div>
+          </a>
+          <a class="res-link" href="https://www.genially.com" target="_blank">
+            <div class="res-icon act">✨</div>
+            <div class="res-text"><strong>Genially</strong><span>Presentaciones y contenidos interactivos</span></div>
+          </a>
+          <a class="res-link" href="https://www.timetoast.com" target="_blank">
+            <div class="res-icon act">🕰️</div>
+            <div class="res-text"><strong>TimeToast</strong><span>Crear líneas del tiempo en línea</span></div>
+          </a>
+          <a class="res-link" href="https://kahoot.com" target="_blank">
+            <div class="res-icon act">🎮</div>
+            <div class="res-text"><strong>Kahoot!</strong><span>Juegos de preguntas educativas</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 <strong>Universidad de Manizales</strong> — Maestría en Educación y Transformación Digital · Herramientas Digitales para la Gestión Curricular</div>
+  <div>LMS diseñado para: <strong>Fundamentos de la Informática · Grado 6°</strong></div>
+</footer>
+
+<script>
+  // ─── PAGE NAVIGATION ──────────────────────
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+
+    if (btn) {
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Update sidebar active item
+    document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+    const sideItems = document.querySelectorAll('.sidebar-item');
+    sideItems.forEach(item => {
+      const onclick = item.getAttribute('onclick') || '';
+      if (onclick.includes("'" + id + "'")) item.classList.add('active');
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ─── ACCORDION ────────────────────────────
+  function toggleTopic(id) {
+    const body = document.getElementById(id);
+    const arrow = document.getElementById('arrow-' + id);
+    if (body.style.display === 'none') {
+      body.style.display = 'block';
+      if (arrow) arrow.style.transform = 'rotate(0deg)';
+    } else {
+      body.style.display = 'none';
+      if (arrow) arrow.style.transform = 'rotate(-90deg)';
+    }
+  }
+
+  // ─── QUIZ 1 ──────────────────────────────
+  function checkQuiz1() {
+    const ans = { q1: 'b', q2: 'd', q3: 'b' };
+    let score = 0;
+    for (const [q, correct] of Object.entries(ans)) {
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      document.querySelectorAll(`input[name="${q}"]`).forEach(r => {
+        r.parentElement.classList.remove('correct-ans', 'wrong-ans');
+      });
+      if (sel) {
+        if (sel.value === correct) { score++; sel.parentElement.classList.add('correct-ans'); }
+        else { sel.parentElement.classList.add('wrong-ans'); document.querySelector(`input[name="${q}"][value="${correct}"]`).parentElement.classList.add('correct-ans'); }
+      } else {
+        document.querySelector(`input[name="${q}"][value="${correct}"]`).parentElement.classList.add('correct-ans');
+      }
+    }
+    const res = document.getElementById('quiz-result-1');
+    res.style.display = 'block';
+    if (score === 3) { res.className = 'good'; res.innerHTML = '🏆 ¡Perfecto! 3/3 respuestas correctas. ¡Excelente dominio del tema!'; }
+    else if (score >= 2) { res.className = 'good'; res.innerHTML = '👍 Bien: ' + score + '/3. Revisa las respuestas marcadas en rojo y refuerza ese punto.'; }
+    else { res.className = 'bad'; res.innerHTML = '📚 Obtuviste ' + score + '/3. Te recomendamos revisar los videos y volver a intentarlo.'; }
+  }
+
+  // ─── QUIZ 2 ──────────────────────────────
+  function checkQuiz2() {
+    const ans = { 'q2-1': 'b', 'q2-2': 'b', 'q2-3': 'c' };
+    let score = 0;
+    for (const [q, correct] of Object.entries(ans)) {
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      document.querySelectorAll(`input[name="${q}"]`).forEach(r => r.parentElement.classList.remove('correct-ans','wrong-ans'));
+      if (sel) {
+        if (sel.value === correct) { score++; sel.parentElement.classList.add('correct-ans'); }
+        else { sel.parentElement.classList.add('wrong-ans'); document.querySelector(`input[name="${q}"][value="${correct}"]`).parentElement.classList.add('correct-ans'); }
+      } else { document.querySelector(`input[name="${q}"][value="${correct}"]`).parentElement.classList.add('correct-ans'); }
+    }
+    const res = document.getElementById('quiz-result-2');
+    res.style.display = 'block';
+    if (score === 3) { res.className = 'good'; res.innerHTML = '🏆 ¡Perfecto! 3/3 — ¡Dominas los componentes del PC!'; }
+    else if (score >= 2) { res.className = 'good'; res.innerHTML = '👍 ' + score + '/3. Repasa los conceptos marcados y estarás listo.'; }
+    else { res.className = 'bad'; res.innerHTML = '📚 ' + score + '/3. Revisa los PDFs y videos de la unidad antes de continuar.'; }
+  }
+
+  // ─── QUIZ 3 ──────────────────────────────
+  function checkQuiz3() {
+    const ans = { 'q3-1': 'b', 'q3-2': 'c', 'q3-3': 'b' };
+    let score = 0;
+    for (const [q, correct] of Object.entries(ans)) {
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      document.querySelectorAll(`input[name="${q}"]`).forEach(r => r.parentElement.classList.remove('correct-ans','wrong-ans'));
+      if (sel) {
+        if (sel.value === correct) { score++; sel.parentElement.classList.add('correct-ans'); }
+        else { sel.parentElement.classList.add('wrong-ans'); document.querySelector(`input[name="${q}"][value="${correct}"]`).parentElement.classList.add('correct-ans'); }
+      } else { document.querySelector(`input[name="${q}"][value="${correct}"]`).parentElement.classList.add('correct-ans'); }
+    }
+    const res = document.getElementById('quiz-result-3');
+    res.style.display = 'block';
+    if (score === 3) { res.className = 'good'; res.innerHTML = '🏆 ¡Perfecto! 3/3 — ¡Excelente conocimiento del Sistema Operativo!'; }
+    else if (score >= 2) { res.className = 'good'; res.innerHTML = '👍 ' + score + '/3 correctas. ¡Vas muy bien!'; }
+    else { res.className = 'bad'; res.innerHTML = '📚 ' + score + '/3. Vuelve a los videos del tema 3 y repasa.'; }
+  }
+</script>
+</body>
+</html>
